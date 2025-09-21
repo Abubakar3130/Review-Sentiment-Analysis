@@ -1,0 +1,138 @@
+/* General Reset */
+body, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Light Mode Background */
+body {
+    background: url('assets/light.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Background */
+body.dark {
+    background: url('assets/dark_amazon_reviews_bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* Main Container */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Box Styling */
+.content-box {
+    width: 450px;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 0, 0, 0.2); /* Visible border */
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent for light mode */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transition: background 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body.dark .content-box {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.85); /* Semi-transparent for dark mode */
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Title */
+h2 {
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: inherit; /* Adjusts automatically with light/dark mode */
+    transition: color 0.3s ease;
+}
+
+/* Textarea Styling */
+textarea {
+    width: 100%; /* Full width within the content box */
+    height: 150px;
+    margin-bottom: 20px; /* Space below the textarea */
+    padding: 15px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.3); /* Light border */
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5); /* Semi-transparent for light mode */
+    color: inherit; /* Adjusts automatically with light/dark mode */
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    resize: none;
+}
+
+body.dark textarea {
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent for dark mode */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+textarea:focus {
+    border-color: #007BFF;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    outline: none;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #007BFF, #0056b3);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, background 0.3s;
+    margin: 10px 0; /* Consistent spacing between buttons and other elements */
+}
+
+button:hover {
+    background: linear-gradient(135deg, #0056b3, #007BFF);
+    transform: scale(1.05);
+}
+
+body.dark button {
+    background: linear-gradient(135deg, #444, #333);
+}
+
+button:hover.dark {
+    transform: scale(1.05);
+}
+
+/* Result Box */
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8); /* Light semi-transparent */
+    border: 1px solid #ddd;
+    color: #333;
+    transition: background 0.3s ease, color 0.3s ease;
+    width: 100%; /* Matches the width of the textarea */
+}
+
+body.dark .result {
+    background: rgba(0, 0, 0, 0.5); /* Dark semi-transparent */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
